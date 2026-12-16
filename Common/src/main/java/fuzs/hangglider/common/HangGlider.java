@@ -1,6 +1,5 @@
 package fuzs.hangglider.common;
 
-import fuzs.hangglider.common.config.ClientConfig;
 import fuzs.hangglider.common.config.ServerConfig;
 import fuzs.hangglider.common.handler.GliderActivationHandler;
 import fuzs.hangglider.common.handler.PlayerGlidingHandler;
@@ -19,7 +18,6 @@ public class HangGlider implements ModConstructor {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_NAME);
 
     public static final ConfigHolder CONFIG = ConfigHolder.builder(MOD_ID)
-            .client(ClientConfig.class)
             .server(ServerConfig.class);
 
     @Override

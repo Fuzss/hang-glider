@@ -27,7 +27,6 @@ public class HangGliderClient implements ClientModConstructor {
     private static void registerEventHandlers() {
         ExtractEntityRenderStateCallback.EVENT.register(GliderRenderHandler::onExtractEntityRenderState);
         ComputeFovModifierCallback.EVENT.register(FovModifierHandler::onComputeFovModifier);
-        ClientTickEvents.END.register(GlidingCameraHandler::onEndClientTick);
         ClientTickEvents.END.register(ElytraEquippedHandler::onEndClientTick);
         SubmitLivingEntityEvents.BEFORE.register(GliderRenderHandler::onBeforeSubmitLivingEntity);
         SubmitLivingEntityEvents.AFTER.register(GliderRenderHandler::onAfterSubmitLivingEntity);
