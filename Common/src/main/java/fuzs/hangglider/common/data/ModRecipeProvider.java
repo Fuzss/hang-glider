@@ -4,7 +4,7 @@ import fuzs.hangglider.common.HangGlider;
 import fuzs.hangglider.common.init.ModRegistry;
 import fuzs.puzzleslib.common.api.data.v3.recipes.AbstractRecipeProvider;
 import fuzs.puzzleslib.common.api.data.v3.recipes.TransmuteShapedRecipeBuilder;
-import fuzs.puzzleslib.common.api.init.v3.registry.ContentRegistrationHelper;
+import fuzs.puzzleslib.common.api.init.v4.ContentRegistrationHelper;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;

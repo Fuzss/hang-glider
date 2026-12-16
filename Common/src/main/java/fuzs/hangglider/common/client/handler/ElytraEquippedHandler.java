@@ -1,10 +1,9 @@
 package fuzs.hangglider.common.client.handler;
 
 import fuzs.hangglider.common.HangGlider;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteId;
@@ -28,15 +27,15 @@ public class ElytraEquippedHandler {
         tickTime = 40;
     }
 
-    public static void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public static void render(GuiGraphicsExtractor guiGraphics) {
         if (tickTime > 0) {
             int leftPos = (guiGraphics.guiWidth() - 16) / 2;
             int topPos = guiGraphics.guiHeight() / 2 + 16;
             guiGraphics.item(new ItemStack(Items.ELYTRA), leftPos, topPos);
-            float alpha = (float) (Math.sin((tickTime - deltaTracker.getGameTimeDeltaPartialTick(false)) * 0.5) * 0.5
+            float alpha = (float) (Math.sin((tickTime - guiGraphics.deltaTracker().getGameTimeDeltaPartialTick(false)) * 0.5) * 0.5
                     + 0.5);
             TextureAtlasSprite textureAtlasSprite = guiGraphics.getSprite(CROSS_MATERIAL);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                     textureAtlasSprite,
                     leftPos,
                     topPos,

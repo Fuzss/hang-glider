@@ -5,7 +5,7 @@ import fuzs.hangglider.common.HangGlider;
 import fuzs.hangglider.common.client.handler.GliderRenderHandler;
 import fuzs.hangglider.common.client.model.GliderModel;
 import fuzs.hangglider.common.init.ModRegistry;
-import fuzs.puzzleslib.common.api.client.init.v1.ModelLayerFactory;
+import fuzs.puzzleslib.common.api.client.init.v2.model.ModelLayerFactory;
 import fuzs.puzzleslib.common.api.client.renderer.v2.RenderStateExtraData;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.player.PlayerModel;

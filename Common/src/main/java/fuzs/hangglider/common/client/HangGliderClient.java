@@ -9,12 +9,13 @@ import fuzs.hangglider.common.client.model.GliderModel;
 import fuzs.hangglider.common.client.renderer.entity.layers.GliderLayer;
 import fuzs.hangglider.common.client.renderer.item.properties.conditional.GliderDeployed;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.GuiLayersContext;
-import fuzs.puzzleslib.common.api.client.core.v1.context.ItemModelsContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.LayerDefinitionsContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.HudLayersContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTickEvents;
 import fuzs.puzzleslib.common.api.client.event.v1.entity.player.ComputeFovModifierCallback;
 import fuzs.puzzleslib.common.api.client.event.v1.renderer.*;
+import net.minecraft.client.core.registries.ClientRegistries;
 
 public class HangGliderClient implements ClientModConstructor {
 
@@ -41,13 +42,15 @@ public class HangGliderClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterItemModels(ItemModelsContext context) {
-        context.registerConditionalItemModelProperty(HangGlider.id("glider/deployed"), GliderDeployed.MAP_CODEC);
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.register(ClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE,
+                "glider/deployed",
+                GliderDeployed.MAP_CODEC);
     }
 
     @Override
-    public void onRegisterGuiLayers(GuiLayersContext context) {
-        context.registerGuiLayer(GuiLayersContext.CROSSHAIR,
+    public void onRegisterHudLayers(HudLayersContext context) {
+        context.registerHudLayer(HudLayersContext.CROSSHAIR,
                 HangGlider.id("elytra_equipped"),
                 ElytraEquippedHandler::render);
     }
