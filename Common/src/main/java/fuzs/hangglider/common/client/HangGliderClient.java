@@ -32,7 +32,6 @@ public class HangGliderClient implements ClientModConstructor {
         SubmitLivingEntityEvents.BEFORE.register(GliderRenderHandler::onBeforeSubmitLivingEntity);
         SubmitLivingEntityEvents.AFTER.register(GliderRenderHandler::onAfterSubmitLivingEntity);
         SubmitArmWithItemCallback.EVENT.register(GlidingCameraHandler::onRenderHand);
-        ComputeCameraAnglesCallback.EVENT.register(GlidingCameraHandler::onComputeCameraRoll);
         AddLivingEntityRenderLayersCallback.EVENT.register(GliderLayer::addLivingEntityRenderLayers);
     }
 
